@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TANIKSHA FINANCIAL SERVICES LLP - Personal Loans Made Easy</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <h2>TANIKSHA FINANCIAL</h2>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#application" class="nav-link">Apply Now</a></li>
+                    <li><a href="#comparison" class="nav-link">Compare Rates</a></li>
+                    <li><a href="#calculator" class="nav-link">EMI Calculator</a></li>
+                    <li><a href="#pre-approval" class="nav-link">Pre-Approval</a></li>
+                    <li><a href="#faq" class="nav-link">FAQ</a></li>
+                </ul>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">TANIKSHA FINANCIAL SERVICES LLP</h1>
+                <p class="hero-subtitle">A platform to check, compare, and apply for personal loans.</p>
+                
+                <!-- Trust Signals -->
+                <div class="trust-signals">
+                    <div class="trust-badge">
+                        <span class="trust-icon">🏛️</span>
+                        <span class="trust-text">We are an (RBI) Reserve Bank of India-registered entity.</span>
+                    </div>
+                    <div class="trust-badge">
+                        <span class="trust-icon">👥</span>
+                        <span class="trust-text">4,000+ Happy Customers</span>
+                    </div>
+                    <div class="trust-badge">
+                        <span class="trust-icon">⭐</span>
+                        <span class="trust-text">3,800+ 5-Star Ratings</span>
+                    </div>
+                </div>
+
+                <!-- Expert Call-out -->
+                <div class="expert-callout">
+                    <p>💬 Speak with a dedicated personal loan expert to clear your doubts.</p>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#application" class="btn btn-primary">Apply for a Personal Loan</a>
+                    <a href="#comparison" class="btn btn-secondary">Compare Interest Rates</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&auto=format&fit=crop" alt="Financial Services" class="hero-visual">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Loan Dashboard Section -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">Interactive Loan Dashboard</h2>
+            
+            <div class="dashboard-grid">
+                <!-- EMI Calculator Card -->
+                <div class="dashboard-card calculator-card">
+                    <h3>EMI Calculator</h3>
+                    <div class="quick-calculator">
+                        <div class="calc-input-group">
+                            <label for="quickLoanAmount">Loan Amount (₹)</label>
+                            <input type="number" id="quickLoanAmount" min="10000" max="5000000" value="500000">
+                        </div>
+                        <div class="calc-input-group">
+                            <label for="quickInterestRate">Interest Rate (% p.a.)</label>
+                            <input type="number" id="quickInterestRate" min="5" max="30" value="12" step="0.1">
+                        </div>
+                        <div class="calc-input-group">
+                            <label for="quickTenure">Tenure (Months)</label>
+                            <input type="number" id="quickTenure" min="6" max="84" value="60">
+                        </div>
+                        <div class="quick-result">
+                            <p>Monthly EMI: <strong id="quickEMI">₹0</strong></p>
+                        </div>
+                        <a href="#calculator" class="btn btn-secondary btn-small">View Detailed Calculator</a>
+                    </div>
+                </div>
+
+                <!-- Apply Button Card -->
+                <div class="dashboard-card apply-card">
+                    <h3>Ready to Apply?</h3>
+                    <p>Get your personal loan approved in minutes with our streamlined application process.</p>
+                    <a href="#application" class="btn btn-primary btn-large">Apply for Personal Loan</a>
+                </div>
+            </div>
+
+            <!-- Bank Comparison Tool -->
+            <div class="bank-comparison-section">
+                <h3 class="subsection-title">Compare Partner Banks</h3>
+                <p class="subsection-subtitle">Compare loan offers from our partner banks and choose the best option for you</p>
+                
+                <div class="bank-carousel-container">
+                    <button class="carousel-btn carousel-prev" id="bankCarouselPrev" aria-label="Previous bank">‹</button>
+                    <div class="bank-cards-wrapper" id="bankCardsWrapper">
+                        <div class="bank-cards-track" id="bankCardsTrack">
+                            <!-- Bank cards will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <button class="carousel-btn carousel-next" id="bankCarouselNext" aria-label="Next bank">›</button>
+                </div>
+                
+                <div class="carousel-indicators" id="carouselIndicators">
+                    <!-- Indicators will be populated by JavaScript -->
+                </div>
+                <a href="#comparison" class="btn btn-secondary">View Full Comparison Table</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Statistics Section -->
+    <section class="loan-statistics-section" id="statistics">
+        <div class="container">
+            <h2 class="section-title">Loan Statistics</h2>
+            <p class="section-subtitle">Our track record speaks for itself</p>
+            
+            <div class="loan-funnel">
+                <div class="funnel-item">
+                    <div class="funnel-header">
+                        <h3>Applications Received</h3>
+                        <span class="funnel-number">4,000+</span>
+                    </div>
+                    <div class="funnel-bar">
+                        <div class="funnel-fill" style="width: 100%;"></div>
+                    </div>
+                </div>
+                
+                <div class="funnel-item">
+                    <div class="funnel-header">
+                        <h3>Applications Approved</h3>
+                        <span class="funnel-number">3,975+</span>
+                    </div>
+                    <div class="funnel-bar">
+                        <div class="funnel-fill" style="width: 99.4%;"></div>
+                    </div>
+                    <p class="funnel-percentage">99.4% Approval Rate</p>
+                </div>
+                
+                <div class="funnel-item">
+                    <div class="funnel-header">
+                        <h3>Loans Disbursed</h3>
+                        <span class="funnel-number">2,495+</span>
+                    </div>
+                    <div class="funnel-bar">
+                        <div class="funnel-fill" style="width: 62.4%;"></div>
+                    </div>
+                    <p class="funnel-percentage">62.4% of Applications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Loan Application Form Section -->
+    <section class="application-section" id="application">
+        <div class="container">
+            <h2 class="section-title">Apply for Personal Loan</h2>
+            <p class="section-subtitle">Fill in the details below to get started with your loan application</p>
+            <div class="form-container">
+                <form id="loanApplicationForm" class="loan-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name <span class="required">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required>
+                            <span class="error-message" id="fullNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" required>
+                            <span class="error-message" id="emailError"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="phone" name="phone" required>
+                            <span class="error-message" id="phoneError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="loanAmount">Loan Amount (₹) <span class="required">*</span></label>
+                            <input type="number" id="loanAmount" name="loanAmount" min="10000" max="5000000" required>
+                            <span class="error-message" id="loanAmountError"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tenure">Desired Tenure (Months) <span class="required">*</span></label>
+                            <select id="tenure" name="tenure" required>
+                                <option value="">Select Tenure</option>
+                                <option value="12">12 Months</option>
+                                <option value="24">24 Months</option>
+                                <option value="36">36 Months</option>
+                                <option value="48">48 Months</option>
+                                <option value="60">60 Months</option>
+                                <option value="72">72 Months</option>
+                            </select>
+                            <span class="error-message" id="tenureError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="annualIncome">Annual Income (₹) <span class="required">*</span></label>
+                            <input type="number" id="annualIncome" name="annualIncome" min="100000" required>
+                            <span class="error-message" id="annualIncomeError"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City <span class="required">*</span></label>
+                            <input type="text" id="city" name="city" required>
+                            <span class="error-message" id="cityError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="employmentType">Employment Type <span class="required">*</span></label>
+                            <select id="employmentType" name="employmentType" required>
+                                <option value="">Select Employment Type</option>
+                                <option value="salaried">Salaried</option>
+                                <option value="self-employed">Self-Employed</option>
+                                <option value="business">Business</option>
+                                <option value="professional">Professional</option>
+                            </select>
+                            <span class="error-message" id="employmentTypeError"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-submit">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Popup Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <div class="modal-body">
+                <div class="success-icon">✓</div>
+                <h2>Application Submitted Successfully!</h2>
+                <p>Thank you for your interest. Our team will contact you within 24 hours to process your loan application.</p>
+                <button class="btn btn-primary" id="modalOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bank Rate Comparison Section -->
+    <section class="comparison-section" id="comparison">
+        <div class="container">
+            <h2 class="section-title">Compare Interest Rates</h2>
+            <p class="section-subtitle">Compare rates from top banks and choose the best option for you</p>
+            
+            <!-- Filters -->
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="sortBy">Sort By:</label>
+                    <select id="sortBy" class="filter-select">
+                        <option value="rate-asc">Interest Rate (Low to High)</option>
+                        <option value="rate-desc">Interest Rate (High to Low)</option>
+                        <option value="fee-asc">Processing Fee (Low to High)</option>
+                        <option value="fee-desc">Processing Fee (High to Low)</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterTenure">Filter by Tenure:</label>
+                    <select id="filterTenure" class="filter-select">
+                        <option value="all">All Tenures</option>
+                        <option value="12">12 Months</option>
+                        <option value="24">24 Months</option>
+                        <option value="36">36 Months</option>
+                        <option value="48">48 Months</option>
+                        <option value="60">60 Months</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterLoanAmount">Loan Amount Range:</label>
+                    <select id="filterLoanAmount" class="filter-select">
+                        <option value="all">All Ranges</option>
+                        <option value="low">₹10,000 - ₹5,00,000</option>
+                        <option value="medium">₹5,00,000 - ₹20,00,000</option>
+                        <option value="high">₹20,00,000+</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="table-container">
+                <table class="comparison-table" id="comparisonTable">
+                    <thead>
+                        <tr>
+                            <th>Bank Name</th>
+                            <th>Interest Rate (p.a.)</th>
+                            <th>Loan Range</th>
+                            <th>Processing Fee</th>
+                            <th>Tenure</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="comparisonTableBody">
+                        <!-- Table rows will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMI Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="container">
+            <h2 class="section-title">EMI Calculator</h2>
+            <p class="section-subtitle">Calculate your monthly EMI and total interest payable</p>
+            <div class="calculator-container">
+                <div class="calculator-inputs">
+                    <div class="calc-group">
+                        <label for="calcLoanAmount">Loan Amount (₹)</label>
+                        <input type="number" id="calcLoanAmount" min="10000" max="5000000" value="500000">
+                        <input type="range" id="calcLoanAmountRange" min="10000" max="5000000" value="500000" step="10000">
+                    </div>
+                    <div class="calc-group">
+                        <label for="calcInterestRate">Interest Rate (% p.a.)</label>
+                        <input type="number" id="calcInterestRate" min="5" max="30" value="12" step="0.1">
+                        <input type="range" id="calcInterestRateRange" min="5" max="30" value="12" step="0.1">
+                    </div>
+                    <div class="calc-group">
+                        <label for="calcTenure">Tenure</label>
+                        <div class="tenure-input-group">
+                            <input type="number" id="calcTenure" min="6" max="84" value="60">
+                            <select id="calcTenureUnit">
+                                <option value="months">Months</option>
+                                <option value="years">Years</option>
+                            </select>
+                        </div>
+                        <input type="range" id="calcTenureRange" min="6" max="84" value="60" step="6">
+                    </div>
+                </div>
+                <div class="calculator-results">
+                    <div class="result-card">
+                        <h3>Monthly EMI</h3>
+                        <p class="result-value" id="monthlyEMI">₹0</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Total Interest</h3>
+                        <p class="result-value" id="totalInterest">₹0</p>
+                    </div>
+                    <div class="result-card">
+                        <h3>Total Payment</h3>
+                        <p class="result-value" id="totalPayment">₹0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-Approval Checker Section -->
+    <section class="pre-approval-section" id="pre-approval">
+        <div class="container">
+            <h2 class="section-title">Check Your Pre-Approval Limit</h2>
+            <p class="section-subtitle">Get an instant estimate of the loan amount you are eligible for</p>
+            <div class="pre-approval-container">
+                <form id="pre-approval-form" class="pre-approval-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="monthlyIncome">Monthly Income (₹) <span class="required">*</span></label>
+                            <input type="number" id="monthlyIncome" name="monthlyIncome" min="0" required>
+                            <span class="error-message" id="monthlyIncomeError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="existingEMI">Existing Monthly EMIs (₹) <span class="required">*</span></label>
+                            <input type="number" id="existingEMI" name="existingEMI" min="0" value="0" required>
+                            <span class="error-message" id="existingEMIError"></span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="creditScore">Credit Score <span class="required">*</span></label>
+                            <select id="creditScore" name="creditScore" required>
+                                <option value="">Select Credit Score</option>
+                                <option value="excellent">Excellent (750+)</option>
+                                <option value="good">Good (700-749)</option>
+                                <option value="fair">Fair (650-699)</option>
+                                <option value="poor">Poor (&lt;650)</option>
+                            </select>
+                            <span class="error-message" id="creditScoreError"></span>
+                        </div>
+                        <div>
+  <label for="requiredLoanAmount" class="block text-sm font-medium text-gray-700">Required Loan Amount (₹)</label>
+  <input type="number" id="requiredLoanAmount" placeholder="e.g., 500000" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+</div>
+
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-submit" id="checkEligibilityBtn">Check Eligibility</button>
+                    </div>
+                </form>
+                <div id="approval-result" class="approval-result hidden">
+                    <!-- Success/Details Container -->
+                    <div id="approval-success-details" class="hidden">
+                        <h3 class="success-heading">Congratulations!</h3>
+                        <div class="eligible-amount-display-container">
+                            <span id="eligible-amount-display" class="eligible-amount-display"></span>
+                        </div>
+                        <div class="loan-details-breakdown">
+                            <div class="detail-item">
+                                <span class="detail-label">Monthly EMI:</span>
+                                <span id="monthly-emi-display" class="detail-value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Applicable Interest Rate:</span>
+                                <span id="interest-rate-display" class="detail-value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Loan Tenure:</span>
+                                <span id="tenure-display" class="detail-value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Interest Paid:</span>
+                                <span id="total-interest-display" class="detail-value"></span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Amount Paid:</span>
+                                <span id="total-payment-display" class="detail-value"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendation/Appointment Form Container -->
+                    <div id="approval-recommendation-form-wrapper" class="hidden">
+                        <h3 class="recommendation-heading">Let Our Experts Help You</h3>
+                        <p class="recommendation-description">Based on your details, you may not be eligible for an instant loan. However, our personal loan experts at <strong>TANIKSHA FINANCIAL SERVICES LLP</strong> can provide personal assistance. Please book a free consultation.</p>
+                        
+                        <form id="recommendation-form" class="recommendation-form">
+                            <div class="form-group">
+                                <label for="recom-mobile">Mobile Number <span class="required">*</span></label>
+                                <input type="tel" id="recom-mobile" name="recom-mobile" required>
+                                <span class="error-message" id="recom-mobile-error"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="recom-email">Email ID <span class="required">*</span></label>
+                                <input type="email" id="recom-email" name="recom-email" required>
+                                <span class="error-message" id="recom-email-error"></span>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="recom-date">Preferred Date <span class="required">*</span></label>
+                                    <input type="date" id="recom-date" name="recom-date" required>
+                                    <span class="error-message" id="recom-date-error"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="recom-time">Preferred Time <span class="required">*</span></label>
+                                    <input type="time" id="recom-time" name="recom-time" required>
+                                    <span class="error-message" id="recom-time-error"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="recom-notes">Notes (Optional)</label>
+                                <textarea id="recom-notes" name="recom-notes" rows="3" placeholder="e.g., Please review my attached CIBIL report, I have salary slips..."></textarea>
+                            </div>
+                            
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="in-person-toggle" name="in-person-toggle">
+                                <label for="in-person-toggle">I prefer an in-person meeting at my address.</label>
+                            </div>
+                            
+                            <div id="recom-address-wrapper" class="form-group hidden">
+                                <label for="recom-address">Your Full Address <span class="required">*</span></label>
+                                <textarea id="recom-address" name="recom-address" rows="3" placeholder="Enter your full communication address"></textarea>
+                                <span class="error-message" id="recom-address-error"></span>
+                            </div>
+                            
+                            <button type="submit" id="book-appointment-btn" class="btn btn-primary btn-submit">Book My Free Consultation</button>
+                        </form>
+                    </div>
+
+                    <!-- Appointment Confirmation Screen -->
+                    <div id="appointment-confirmation-screen" class="hidden appointment-confirmation">
+                        <div class="confirmation-icon">
+                            <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="confirmation-heading">Appointment Confirmed!</h3>
+                        <p class="confirmation-description">Thank you. A personal loan expert from <strong>TANIKSHA FINANCIAL SERVICES LLP</strong> will call you back as requested.</p>
+                        
+                        <div class="confirmation-details">
+                            <div class="confirmation-item">
+                                <span class="confirmation-label">Callback Date & Time:</span>
+                                <span id="confirm-datetime" class="confirmation-value"></span>
+                            </div>
+                            <div class="confirmation-item">
+                                <span class="confirmation-label">Contact Details:</span>
+                                <span id="confirm-contact" class="confirmation-value"></span>
+                            </div>
+                            <div id="confirm-address-wrapper" class="confirmation-item hidden">
+                                <span class="confirmation-label">In-Person Meeting:</span>
+                                <span id="confirm-address-details" class="confirmation-value"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Experts Section -->
+    <section class="experts-section" id="experts">
+        <div class="container">
+            <h2 class="section-title">Meet Our Experts</h2>
+            <p class="section-subtitle">Dedicated personal loan experts ready to help you</p>
+            
+            <div class="experts-grid">
+                <div class="expert-card">
+                    <div class="expert-image">
+                        <img src="https://i.pravatar.cc/200?img=11" alt="Expert">
+                    </div>
+                    <h3>Alice Smith</h3>
+                    <p class="expert-designation">Senior Loan Advisor</p>
+                    <div class="expert-rating">
+                        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-value">4.8/5</span>
+                    </div>
+                    <div class="expert-contact">
+                        <a href="mailto:alice.smith@tanikshafinancial.com" class="contact-link">
+                            <span class="contact-icon">✉️</span> Email
+                        </a>
+                        <a href="https://linkedin.com/in/alice-smith" target="_blank" class="contact-link" rel="noopener noreferrer">
+                            <span class="contact-icon">💼</span> LinkedIn
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="expert-card">
+                    <div class="expert-image">
+                        <img src="https://i.pravatar.cc/200?img=12" alt="Expert">
+                    </div>
+                    <h3>Rajesh Mehta</h3>
+                    <p class="expert-designation">Loan Specialist</p>
+                    <div class="expert-rating">
+                        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-value">4.9/5</span>
+                    </div>
+                    <div class="expert-contact">
+                        <a href="mailto:rajesh.mehta@tanikshafinancial.com" class="contact-link">
+                            <span class="contact-icon">✉️</span> Email
+                        </a>
+                        <a href="https://linkedin.com/in/rajesh-mehta" target="_blank" class="contact-link" rel="noopener noreferrer">
+                            <span class="contact-icon">💼</span> LinkedIn
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="expert-card">
+                    <div class="expert-image">
+                        <img src="https://i.pravatar.cc/200?img=13" alt="Expert">
+                    </div>
+                    <h3>Priya Nair</h3>
+                    <p class="expert-designation">Senior Financial Advisor</p>
+                    <div class="expert-rating">
+                        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-value">4.7/5</span>
+                    </div>
+                    <div class="expert-contact">
+                        <a href="mailto:priya.nair@tanikshafinancial.com" class="contact-link">
+                            <span class="contact-icon">✉️</span> Email
+                        </a>
+                        <a href="https://linkedin.com/in/priya-nair" target="_blank" class="contact-link" rel="noopener noreferrer">
+                            <span class="contact-icon">💼</span> LinkedIn
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="expert-card">
+                    <div class="expert-image">
+                        <img src="https://i.pravatar.cc/200?img=14" alt="Expert">
+                    </div>
+                    <h3>Amit Kumar</h3>
+                    <p class="expert-designation">Loan Consultant</p>
+                    <div class="expert-rating">
+                        <span class="rating-stars">⭐⭐⭐⭐⭐</span>
+                        <span class="rating-value">4.8/5</span>
+                    </div>
+                    <div class="expert-contact">
+                        <a href="mailto:amit.kumar@tanikshafinancial.com" class="contact-link">
+                            <span class="contact-icon">✉️</span> Email
+                        </a>
+                        <a href="https://linkedin.com/in/amit-kumar" target="_blank" class="contact-link" rel="noopener noreferrer">
+                            <span class="contact-icon">💼</span> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Customer Testimonials</h2>
+            <p class="section-subtitle">What our customers say about us</p>
+            
+            <div class="testimonials-container">
+                <button class="testimonial-btn testimonial-prev" id="testimonialPrev" aria-label="Previous testimonial">‹</button>
+                <div class="testimonials-wrapper" id="testimonialsWrapper">
+                    <div class="testimonials-track" id="testimonialsTrack">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=1" alt="Customer" class="testimonial-image">
+                                <div class="testimonial-info">
+                                    <h4>Rajesh Kumar</h4>
+                                    <p class="testimonial-date">Applied: January 2024</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"Excellent service! The loan was approved within 24 hours and the process was very smooth. The team was helpful throughout."</p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=2" alt="Customer" class="testimonial-image">
+                                <div class="testimonial-info">
+                                    <h4>Priya Sharma</h4>
+                                    <p class="testimonial-date">Applied: February 2024</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"I got the best interest rate compared to other platforms. The expert guidance made all the difference. Highly recommended!"</p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=3" alt="Customer" class="testimonial-image">
+                                <div class="testimonial-info">
+                                    <h4>Amit Patel</h4>
+                                    <p class="testimonial-date">Applied: March 2024</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"The comparison tool helped me choose the right bank. The entire process was transparent and hassle-free. Thank you!"</p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=4" alt="Customer" class="testimonial-image">
+                                <div class="testimonial-info">
+                                    <h4>Sunita Reddy</h4>
+                                    <p class="testimonial-date">Applied: April 2024</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"Professional service and quick response. The personal loan expert answered all my questions patiently. Great experience!"</p>
+                        </div>
+                        
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://i.pravatar.cc/150?img=5" alt="Customer" class="testimonial-image">
+                                <div class="testimonial-info">
+                                    <h4>Vikram Singh</h4>
+                                    <p class="testimonial-date">Applied: May 2024</p>
+                                </div>
+                            </div>
+                            <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                            <p class="testimonial-text">"Best platform for personal loans. The EMI calculator was very useful, and I got approved for the amount I needed. Excellent!"</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="testimonial-btn testimonial-next" id="testimonialNext" aria-label="Next testimonial">›</button>
+            </div>
+            
+            <div class="testimonial-indicators" id="testimonialIndicators">
+                <!-- Indicators will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Achievements Section -->
+    <section class="achievements-section" id="achievements">
+        <div class="container">
+            <h2 class="section-title">Company Achievements</h2>
+            <p class="section-subtitle">Key milestones and developments in our journey</p>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card glassmorphism">
+                    <div class="achievement-icon">🏆</div>
+                    <h3>RBI Registered</h3>
+                    <p>Registered with Reserve Bank of India as a financial services provider, ensuring compliance and trust.</p>
+                </div>
+                
+                <div class="achievement-card glassmorphism">
+                    <div class="achievement-icon">📈</div>
+                    <h3>4,000+ Customers</h3>
+                    <p>Successfully served over 4,000 satisfied customers with their personal loan needs.</p>
+                </div>
+                
+                <div class="achievement-card glassmorphism">
+                    <div class="achievement-icon">⭐</div>
+                    <h3>3,800+ 5-Star Ratings</h3>
+                    <p>Maintained exceptional service quality with 3,800+ five-star customer ratings.</p>
+                </div>
+                
+                <div class="achievement-card glassmorphism">
+                    <div class="achievement-icon">⚡</div>
+                    <h3>Quick Processing</h3>
+                    <p>Average loan approval time of 24 hours, making financial solutions accessible faster.</p>
+                </div>
+                
+                <div class="achievement-card glassmorphism">
+                    <div class="achievement-icon">🤝</div>
+                    <h3>15+ Partner Banks</h3>
+                    <p>Partnership with leading banks and financial institutions across India.</p>
+                </div>
+                
+                <div class="achievement-card glassmorphism">
+                    <div class="achievement-icon">💼</div>
+                    <h3>Expert Team</h3>
+                    <p>Dedicated team of personal loan experts ready to assist you at every step.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Find answers to common questions about personal loans</p>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is a personal loan?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>A personal loan is an unsecured loan that you can use for any personal purpose, such as medical expenses, home renovation, debt consolidation, or travel. It doesn't require collateral and is typically approved based on your creditworthiness.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What is the minimum and maximum loan amount?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You can apply for a personal loan ranging from ₹10,000 to ₹50,00,000, depending on your eligibility and the lender's policies. The actual amount approved depends on your income, credit score, and repayment capacity.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>What documents are required for a personal loan?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Typically, you need identity proof (Aadhaar, PAN, or Passport), address proof, income proof (salary slips or bank statements), and employment proof. Self-employed individuals may need additional documents like business registration and income tax returns.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How is the interest rate determined?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Interest rates are determined based on several factors including your credit score, income, employment history, loan amount, tenure, and the lender's policies. A higher credit score and stable income usually result in lower interest rates.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>Can I prepay my personal loan?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, most lenders allow prepayment or part-prepayment of personal loans. However, some lenders may charge a prepayment penalty, especially if you prepay within the first 6-12 months. It's advisable to check the prepayment terms before applying.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>How long does loan approval take?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Loan approval can take anywhere from a few hours to 2-3 business days, depending on the lender and completeness of your application. With our services, we aim for quick approval within 24 hours for eligible applicants.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Contact Button -->
+    <div class="floating-contact" id="floatingContact">
+        <button class="contact-button" id="contactButton" aria-label="Contact us">
+            <span class="contact-icon">💬</span>
+        </button>
+        <div class="contact-popup" id="contactPopup">
+            <div class="popup-header">
+                <h3>Need Help?</h3>
+                <button class="popup-close" id="popupClose">&times;</button>
+            </div>
+            <div class="popup-body">
+                <p>Our loan experts are here to help you!</p>
+                <div class="contact-info">
+                    <p>📞 Call: +91 1800-123-4567</p>
+                    <p>✉️ Email: support@tanikshafinancial.com</p>
+                    <p>🕒 Hours: Mon-Sat, 9 AM - 6 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TANIKSHA FINANCIAL SERVICES LLP</h3>
+                    <p>Your trusted partner for personal loans. We make financial solutions accessible and simple.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#application">Apply Now</a></li>
+                        <li><a href="#comparison">Compare Rates</a></li>
+                        <li><a href="#calculator">EMI Calculator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms & Conditions</a></li>
+                        <li><a href="#disclaimer">Disclaimer</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 +91 1800-123-4567</li>
+                        <li>✉️ support@tanikshafinancial.com</li>
+                        <li>📍 Mumbai, Maharashtra, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TANIKSHA FINANCIAL SERVICES LLP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="javascript.js"></script>
+</body>
+</html>
+
